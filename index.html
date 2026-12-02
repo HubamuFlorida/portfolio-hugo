@@ -18,8 +18,9 @@ background:linear-gradient(120deg,#6d5dfc,#c850c0,#2bb4ff,#6d5dfc);background-si
 .b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;bottom:-40px;animation-delay:-3s}.b3{width:100px;height:100px;left:20%;bottom:20px;animation-delay:-6s}
 @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
 .hero>*:not(.blob){position:relative}
-.avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:2rem;font-weight:800;
+.avatar{position:relative;overflow:hidden;width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:2rem;font-weight:800;
 background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @keyframes pop{from{transform:scale(0) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
 h1{font-size:clamp(2rem,7vw,3.2rem);margin:0;animation:up .8s .15s both}
 .role{font-size:1.25rem;min-height:2rem;margin:8px 0 14px;font-weight:600;animation:up .8s .3s both}
@@ -66,7 +67,7 @@ ul.todo span{flex:1;cursor:pointer}
 <body>
 <header class="hero">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="avatar">HB</div>
+  <div class="avatar">HB<img src="foto.jpg" alt="Foto de Hugo Balaguer" onerror="this.remove()"></div>
   <h1>Hugo Balaguer Muñoz</h1>
   <div class="role"><span id="typed"></span><span class="cursor"></span></div>
   <p class="intro">Recién formado y con muchas ganas de aprender en un equipo real. Me gusta escribir código claro y resolver problemas paso a paso.</p>
