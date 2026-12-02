@@ -5,42 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portfolio · Desarrollador Web Junior</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1a;--muted:#6b6b66;--accent:#3b5bdb;--line:#e4e4df;--code:#16161a;--codet:#e6e6e6;
+:root{--bg:#f6f7fb;--card:#fff;--text:#17171c;--muted:#62626e;--accent:#6d5dfc;--line:#e3e4ee;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1e1e22;--text:#ececea;--muted:#9a9a94;--accent:#7c93ff;--line:#33333a}}
-:root[data-theme="dark"]{--bg:#141416;--card:#1e1e22;--text:#ececea;--muted:#9a9a94;--accent:#7c93ff;--line:#33333a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
-h1{font-size:2rem;margin:8px 0 4px}h2{font-size:1.25rem;margin:36px 0 12px}
-.sub{color:var(--muted);margin:0 0 16px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0}
-.tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.card h3{margin:0 0 4px}.badge{font-size:.75rem;color:var(--accent);font-weight:600}
-details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
-pre{background:var(--code);color:var(--codet);padding:12px;border-radius:10px;overflow-x:auto;font-size:.8rem;margin:10px 0 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f16;--card:#1a1a24;--text:#f0f0f6;--muted:#a0a0b0;--accent:#9d90ff;--line:#2e2e3d}}
+:root[data-theme="dark"]{--bg:#0f0f16;--card:#1a1a24;--text:#f0f0f6;--muted:#a0a0b0;--accent:#9d90ff;--line:#2e2e3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.hero{position:relative;overflow:hidden;color:#fff;text-align:center;padding:72px 20px 84px;
+background:linear-gradient(120deg,#6d5dfc,#c850c0,#2bb4ff,#6d5dfc);background-size:300% 300%;animation:flow 12s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;background:#fff;animation:float 9s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;bottom:-40px;animation-delay:-3s}.b3{width:100px;height:100px;left:20%;bottom:20px;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
+.hero>*:not(.blob){position:relative}
+.avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:2rem;font-weight:800;
+background:rgba(255,255,255,.2);border:3px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:clamp(2rem,7vw,3.2rem);margin:0;animation:up .8s .15s both}
+.role{font-size:1.25rem;min-height:2rem;margin:8px 0 14px;font-weight:600;animation:up .8s .3s both}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#fff;margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.intro{max-width:520px;margin:0 auto 22px;opacity:.95;animation:up .8s .45s both}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;animation:up .8s .6s both}
+.btn{display:inline-block;padding:11px 20px;border-radius:99px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn.w{background:#fff;color:#4a3fd6}.btn.o{border:2px solid #fff;color:#fff}
+main{max-width:780px;margin:0 auto;padding:8px 18px 56px}
+h2{font-size:1.5rem;margin:44px 0 16px}
+h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;margin-top:6px;background:linear-gradient(90deg,#6d5dfc,#c850c0)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none;margin:0}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:600;transition:transform .2s,background .2s,color .2s}
+.tags li:hover{transform:translateY(-4px) rotate(-2deg);background:var(--accent);color:#fff}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(109,93,252,.22);border-color:var(--accent)}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#fff;padding:3px 10px;border-radius:99px;background:linear-gradient(90deg,#6d5dfc,#c850c0)}
+.card h3{margin:10px 0 4px}.sub{color:var(--muted);margin:0 0 12px}
+.link{color:var(--accent);font-weight:700;text-decoration:none}.link:hover{text-decoration:underline}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:700}
+pre{background:#14141c;color:#e8e8f0;padding:14px;border-radius:12px;overflow-x:auto;font-size:.8rem;margin:10px 0 0}
 .row{display:flex;gap:8px;margin:12px 0}
-input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem}
-button{padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:1rem}
+input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem}
+input:focus{outline:2px solid var(--accent)}
+button{padding:11px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.95)}
 ul.todo{list-style:none;padding:0;margin:0}
-ul.todo li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.todo li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);animation:up .35s both}
 ul.todo li.done span{text-decoration:line-through;color:var(--muted)}
 ul.todo span{flex:1;cursor:pointer}
-.del{background:transparent;color:var(--muted);padding:2px 8px}
-.contact a{color:var(--accent)}
+.del{background:transparent;color:var(--muted);padding:2px 8px}.del:hover{color:#e5484d}
+.contact-box{text-align:center;color:#fff;border-radius:20px;padding:34px 18px;background:linear-gradient(120deg,#6d5dfc,#c850c0,#2bb4ff);background-size:300% 300%;animation:flow 12s ease infinite}
+.contact-box h2{margin-top:0}.contact-box h2::after{margin:6px auto 0;background:#fff}
+.contact-box .cta{margin-top:14px}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="avatar">HB</div>
+  <h1>Hugo Balaguer Muñoz</h1>
+  <div class="role"><span id="typed"></span><span class="cursor"></span></div>
+  <p class="intro">Recién formado y con muchas ganas de aprender en un equipo real. Me gusta escribir código claro y resolver problemas paso a paso.</p>
+  <div class="cta"><a class="btn w" href="#proyectos">Ver proyectos</a><a class="btn o" href="#contacto">Contactar</a></div>
+</header>
+
 <main>
-<h1>Hugo Balaguer Muñoz</h1>
-<p class="sub">Desarrollador web junior · Angular, JavaScript y PHP</p>
-<p>Recién formado y con muchas ganas de aprender en un equipo real. Me gusta escribir código claro y resolver problemas paso a paso.</p>
-<ul class="tags"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>HTML/CSS</li><li>Git</li></ul>
+<h2 class="reveal">Tecnologías</h2>
+<ul class="tags reveal"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>HTML/CSS</li><li>Git</li></ul>
 
-<h2>Proyectos</h2>
+<h2 id="proyectos" class="reveal">Proyectos</h2>
 
-<section class="card">
+<section class="card reveal">
 <span class="badge">JAVASCRIPT</span>
 <h3>Lista de tareas</h3>
 <p class="sub">Añade, completa y borra tareas. Se guardan en el navegador. Pruébala:</p>
@@ -63,21 +102,20 @@ function guardar() {
 }</pre></details>
 </section>
 
-<section class="card">
+<section class="card reveal">
 <span class="badge">ANGULAR</span>
 <h3>Buscador de productos</h3>
-<p class="sub">Componente con lista filtrable en tiempo real mediante <code>ngModel</code> y <code>*ngFor</code>. Demuestra bindings, directivas y componentes.</p>
-<p class="contact"><a href="https://github.com/HubamuFlorida/productos-angular" target="_blank" rel="noopener">Ver repositorio en GitHub →</a></p>
+<p class="sub">Componente con lista filtrable en tiempo real mediante <code>ngModel</code> y <code>@for</code>. Demuestra bindings, directivas y componentes.</p>
+<a class="link" href="https://github.com/HubamuFlorida/productos-angular" target="_blank" rel="noopener">Ver repositorio en GitHub →</a>
 <details><summary>Ver código</summary>
 <pre>// productos.component.ts
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [FormsModule, NgFor],
+  imports: [FormsModule],
   templateUrl: './productos.component.html'
 })
 export class ProductosComponent {
@@ -91,23 +129,17 @@ export class ProductosComponent {
     return this.productos.filter(p =>
       p.nombre.toLowerCase().includes(this.busqueda.toLowerCase()));
   }
-}
-
-&lt;!-- productos.component.html --&gt;
-&lt;input [(ngModel)]="busqueda" placeholder="Buscar..."&gt;
-&lt;ul&gt;
-  &lt;li *ngFor="let p of filtrados"&gt;{{ p.nombre }} · {{ p.precio }} €&lt;/li&gt;
-&lt;/ul&gt;</pre></details>
+}</pre></details>
 </section>
 
-<section class="card">
+<section class="card reveal">
 <span class="badge">PHP + MYSQL</span>
 <h3>Formulario de contacto</h3>
 <p class="sub">Valida datos en el servidor, evita inyección SQL con consultas preparadas y guarda los mensajes en una base de datos.</p>
-<p class="contact"><a href="https://github.com/HubamuFlorida/contacto-php" target="_blank" rel="noopener">Ver repositorio en GitHub →</a></p>
+<a class="link" href="https://github.com/HubamuFlorida/contacto-php" target="_blank" rel="noopener">Ver repositorio en GitHub →</a>
 <details><summary>Ver código</summary>
 <pre>&lt;?php
-// contacto.php
+// index.php
 $pdo = new PDO('mysql:host=localhost;dbname=portfolio;charset=utf8mb4', 'root', '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -125,12 +157,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }</pre></details>
 </section>
 
-<h2 class="contact">Contacto</h2>
-<p class="contact">📧 <a href="mailto:hugobalaguermunoz@gmail.com">hugobalaguermunoz@gmail.com</a> · <a href="https://github.com/HubamuFlorida" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/hugo-balaguer-mu%C3%B1oz-69593b241" target="_blank" rel="noopener">LinkedIn</a></p>
+<section id="contacto" class="contact-box reveal">
+  <h2>¿Hablamos?</h2>
+  <p>Estoy buscando mi primera oportunidad como desarrollador web.</p>
+  <div class="cta">
+    <a class="btn w" href="mailto:hugobalaguermunoz@gmail.com">✉ Email</a>
+    <a class="btn o" href="https://github.com/HubamuFlorida" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn o" href="https://www.linkedin.com/in/hugo-balaguer-mu%C3%B1oz-69593b241" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p style="margin:16px 0 0;font-size:.9rem;opacity:.9">hugobalaguermunoz@gmail.com</p>
+</section>
 </main>
 
 <script>
 (function(){
+  /* Texto que se escribe solo */
+  var roles=["Desarrollador web junior","Angular · JavaScript · PHP","Con ganas de aprender"],r=0,c=0,borrando=false,el=document.getElementById("typed");
+  function escribir(){
+    var p=roles[r];
+    el.textContent=p.slice(0,c);
+    if(!borrando&&c<p.length){c++;setTimeout(escribir,70);}
+    else if(!borrando){borrando=true;setTimeout(escribir,1400);}
+    else if(c>0){c--;setTimeout(escribir,35);}
+    else{borrando=false;r=(r+1)%roles.length;setTimeout(escribir,300);}
+  }
+  escribir();
+
+  /* Aparecer al hacer scroll */
+  var items=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+    items.forEach(function(i){io.observe(i);});
+  }else{items.forEach(function(i){i.classList.add("in");});}
+
+  /* Lista de tareas */
   var tareas=[];
   try{tareas=JSON.parse(localStorage.getItem("tareas"))||[];}catch(e){}
   var lista=document.getElementById("list"),inp=document.getElementById("t");
