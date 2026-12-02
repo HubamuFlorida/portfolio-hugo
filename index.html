@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio · Desarrollador Web Junior</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1a;--muted:#6b6b66;--accent:#3b5bdb;--line:#e4e4df;--code:#16161a;--codet:#e6e6e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1e1e22;--text:#ececea;--muted:#9a9a94;--accent:#7c93ff;--line:#33333a}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1e1e22;--text:#ececea;--muted:#9a9a94;--accent:#7c93ff;--line:#33333a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:2rem;margin:8px 0 4px}h2{font-size:1.25rem;margin:36px 0 12px}
+.sub{color:var(--muted);margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0}
+.tags li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 4px}.badge{font-size:.75rem;color:var(--accent);font-weight:600}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
+pre{background:var(--code);color:var(--codet);padding:12px;border-radius:10px;overflow-x:auto;font-size:.8rem;margin:10px 0 0}
+.row{display:flex;gap:8px;margin:12px 0}
+input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:1rem}
+button{padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:1rem}
+ul.todo{list-style:none;padding:0;margin:0}
+ul.todo li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.todo li.done span{text-decoration:line-through;color:var(--muted)}
+ul.todo span{flex:1;cursor:pointer}
+.del{background:transparent;color:var(--muted);padding:2px 8px}
+.contact a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Hugo Balaguer Muñoz</h1>
+<p class="sub">Desarrollador web junior · Angular, JavaScript y PHP</p>
+<p>Recién formado y con muchas ganas de aprender en un equipo real. Me gusta escribir código claro y resolver problemas paso a paso.</p>
+<ul class="tags"><li>Angular</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>HTML/CSS</li><li>Git</li></ul>
+
+<h2>Proyectos</h2>
+
+<section class="card">
+<span class="badge">JAVASCRIPT</span>
+<h3>Lista de tareas</h3>
+<p class="sub">Añade, completa y borra tareas. Se guardan en el navegador. Pruébala:</p>
+<div class="row"><input id="t" placeholder="Nueva tarea…" aria-label="Nueva tarea"><button id="add">Añadir</button></div>
+<ul class="todo" id="list"></ul>
+<details><summary>Ver código</summary>
+<pre>let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+function añadir(texto) {
+  tareas.push({ texto, hecha: false });
+  guardar();
+}
+function alternar(i) {
+  tareas[i].hecha = !tareas[i].hecha;
+  guardar();
+}
+function guardar() {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+  pintar();
+}</pre></details>
+</section>
+
+<section class="card">
+<span class="badge">ANGULAR</span>
+<h3>Buscador de productos</h3>
+<p class="sub">Componente con lista filtrable en tiempo real mediante <code>ngModel</code> y <code>*ngFor</code>. Demuestra bindings, directivas y componentes.</p>
+<p class="contact"><a href="https://github.com/HubamuFlorida/productos-angular" target="_blank" rel="noopener">Ver repositorio en GitHub →</a></p>
+<details><summary>Ver código</summary>
+<pre>// productos.component.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NgFor } from '@angular/common';
+
+@Component({
+  selector: 'app-productos',
+  standalone: true,
+  imports: [FormsModule, NgFor],
+  templateUrl: './productos.component.html'
+})
+export class ProductosComponent {
+  busqueda = '';
+  productos = [
+    { nombre: 'Teclado', precio: 25 },
+    { nombre: 'Ratón', precio: 15 },
+    { nombre: 'Monitor', precio: 120 }
+  ];
+  get filtrados() {
+    return this.productos.filter(p =>
+      p.nombre.toLowerCase().includes(this.busqueda.toLowerCase()));
+  }
+}
+
+&lt;!-- productos.component.html --&gt;
+&lt;input [(ngModel)]="busqueda" placeholder="Buscar..."&gt;
+&lt;ul&gt;
+  &lt;li *ngFor="let p of filtrados"&gt;{{ p.nombre }} · {{ p.precio }} €&lt;/li&gt;
+&lt;/ul&gt;</pre></details>
+</section>
+
+<section class="card">
+<span class="badge">PHP + MYSQL</span>
+<h3>Formulario de contacto</h3>
+<p class="sub">Valida datos en el servidor, evita inyección SQL con consultas preparadas y guarda los mensajes en una base de datos.</p>
+<p class="contact"><a href="https://github.com/HubamuFlorida/contacto-php" target="_blank" rel="noopener">Ver repositorio en GitHub →</a></p>
+<details><summary>Ver código</summary>
+<pre>&lt;?php
+// contacto.php
+$pdo = new PDO('mysql:host=localhost;dbname=portfolio;charset=utf8mb4', 'root', '');
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $nombre  = trim($_POST['nombre'] ?? '');
+  $email   = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
+  $mensaje = trim($_POST['mensaje'] ?? '');
+
+  if ($nombre && $email && $mensaje) {
+    $sql = 'INSERT INTO mensajes (nombre, email, mensaje) VALUES (?, ?, ?)';
+    $pdo->prepare($sql)->execute([$nombre, $email, $mensaje]);
+    echo 'Mensaje enviado correctamente';
+  } else {
+    echo 'Revisa los campos del formulario';
+  }
+}</pre></details>
+</section>
+
+<h2 class="contact">Contacto</h2>
+<p class="contact">📧 <a href="mailto:hubamuniversitario@gmail.com">hubamuniversitario@gmail.com</a> · <a href="https://github.com/HubamuFlorida" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/hugo-balaguer-mu%C3%B1oz-69593b241" target="_blank" rel="noopener">LinkedIn</a></p>
+</main>
+
+<script>
+(function(){
+  var tareas=[];
+  try{tareas=JSON.parse(localStorage.getItem("tareas"))||[];}catch(e){}
+  var lista=document.getElementById("list"),inp=document.getElementById("t");
+  function guardar(){try{localStorage.setItem("tareas",JSON.stringify(tareas));}catch(e){}pintar();}
+  function pintar(){
+    lista.innerHTML="";
+    tareas.forEach(function(t,i){
+      var li=document.createElement("li");if(t.hecha)li.className="done";
+      var s=document.createElement("span");s.textContent=t.texto;
+      s.onclick=function(){tareas[i].hecha=!tareas[i].hecha;guardar();};
+      var b=document.createElement("button");b.className="del";b.textContent="✕";b.setAttribute("aria-label","Borrar");
+      b.onclick=function(){tareas.splice(i,1);guardar();};
+      li.appendChild(s);li.appendChild(b);lista.appendChild(li);
+    });
+  }
+  function add(){var v=inp.value.trim();if(!v)return;tareas.push({texto:v,hecha:false});inp.value="";guardar();}
+  document.getElementById("add").onclick=add;
+  inp.onkeydown=function(e){if(e.key==="Enter")add();};
+  pintar();
+})();
+</script>
+</body>
+</html>
